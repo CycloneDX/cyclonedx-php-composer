@@ -44,30 +44,30 @@ class Options
      * Env var to control `bom.metadata.tools.tool.version`.
      * Non-documented private env vars usage, because this is not public API.
      */
-    private const ENV_TOOLS_VERSION_OVERRIDE = 'CDX_CP_TOOLS_VERSION_OVERRIDE';
+    private const string ENV_TOOLS_VERSION_OVERRIDE = 'CDX_CP_TOOLS_VERSION_OVERRIDE';
 
     /**
      * Env var to control whether to exclude all own libs to `bom.metadata.tools.tool`.
      * Non-documented private env vars usage, because this is not public API.
      */
-    private const ENV_TOOLS_EXCLUDE_LIBS = 'CDX_CP_TOOLS_EXCLUDE_LIBS';
+    private const string ENV_TOOLS_EXCLUDE_LIBS = 'CDX_CP_TOOLS_EXCLUDE_LIBS';
 
     /**
      * Env var to control whether to exclude `composer` to `bom.metadata.tools.tool`.
      * Non-documented private env vars usage, because this is not public API.
      */
-    private const ENV_TOOLS_EXCLUDE_COMPOSER = 'CDX_CP_TOOLS_EXCLUDE_COMPOSER';
+    private const string ENV_TOOLS_EXCLUDE_COMPOSER = 'CDX_CP_TOOLS_EXCLUDE_COMPOSER';
 
-    private const OPTION_OUTPUT_FORMAT = 'output-format';
-    private const OPTION_OUTPUT_FILE = 'output-file';
-    private const OPTION_SPEC_VERSION = 'spec-version';
-    private const OPTION_MAIN_COMPONENT_VERSION = 'mc-version';
-    private const OPTION_OMIT = 'omit';
+    private const string OPTION_OUTPUT_FORMAT = 'output-format';
+    private const string OPTION_OUTPUT_FILE = 'output-file';
+    private const string OPTION_SPEC_VERSION = 'spec-version';
+    private const string OPTION_MAIN_COMPONENT_VERSION = 'mc-version';
+    private const string OPTION_OMIT = 'omit';
 
-    private const SWITCH_OUTPUT_REPRODUCIBLE = 'output-reproducible';
-    private const SWITCH_VALIDATE = 'validate';
+    private const string SWITCH_OUTPUT_REPRODUCIBLE = 'output-reproducible';
+    private const string SWITCH_VALIDATE = 'validate';
 
-    private const ARGUMENT_COMPOSER_FILE = 'composer-file';
+    private const string ARGUMENT_COMPOSER_FILE = 'composer-file';
 
     /**
      * Possible output formats.
@@ -75,19 +75,19 @@ class Options
      *
      * @psalm-var array<string, SpecFormat>
      */
-    private const VALUES_OUTPUT_FORMAT_MAP = [
+    private const array VALUES_OUTPUT_FORMAT_MAP = [
         'JSON' => SpecFormat::JSON,
         'XML' => SpecFormat::XML,
     ];
 
-    public const VALUE_OUTPUT_FILE_STDOUT = '-';
+    public const string VALUE_OUTPUT_FILE_STDOUT = '-';
 
     /**
      * Possible omittables.
      *
      * @psalm-var non-empty-list<TOmittable>
      */
-    private const VALUES_OMIT = [
+    private const array VALUES_OMIT = [
         'dev',
         'plugin',
     ];
@@ -234,7 +234,7 @@ class Options
      *
      * @psalm-allow-private-mutation
      *
-     * @psalm-var null|non-empty-string
+     * @psalm-var non-empty-string|null
      */
     public ?string $composerFile = null;
 
@@ -243,7 +243,7 @@ class Options
      *
      * @psalm-allow-private-mutation
      *
-     * @psalm-var null|non-empty-string
+     * @psalm-var non-empty-string|null
      */
     public ?string $mainComponentVersion = null;
 

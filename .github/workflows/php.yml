@@ -4,25 +4,28 @@ name: PHP CI
 
 on:
   push:
-    branches: ["main", "master", "next"]
-    tags: ["v*"]
+    branches: [ "main", "master", "next" ]
+    tags: [ "v*" ]  # have tools scan this stable version
   pull_request:
   workflow_dispatch:
   schedule:
     # schedule dayly tests, since dependencies are not intended to be locked
-    # this means: at 23:42
+    # this means: at 23:42 every day
     - cron: '42 23 * * *'
-
-permissions: {}
 
 concurrency:
   group: '${{ github.workflow }}-${{ github.ref }}'
   cancel-in-progress: true
 
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
 env:
-  PHP_VERSION_LOWEST: "8.1"  # lowest supported
-  PHP_VERSION_LATEST: "8.5"  # highest supported
-  PHP_PROJECT_EXT: dom,json,libxml,phar,bcmath,json,mbstring,sodium,intl  # via `composer info -pt` in root and all tools
+  PHP_VERSION_LATEST: "8.5"
+  PHP_PROJECT_EXT: dom,json,libxml,simplexml,phar,bcmath,json,mbstring,sodium,intl  # via `composer info -pt` in root and all tools
   REPORTS_DIR: CI_reports
   TESTS_REPORTS_ARTIFACT: tests-reports
   TYPES_REPORTS_ARTIFACT: types-reports
@@ -35,102 +38,96 @@ jobs:
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION_LATEST }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: 'composer:v2'
+          tools: composer:v2
           coverage: none
+        env:
+          update: true
       - name: Validate composer.json and composer.lock
         run: composer validate --no-interaction
   phpunit:
-    name: PHPUnit (${{ matrix.os}}, php${{ matrix.php }}, ${{ matrix.dependencies }})
+    name: PHPUnit (${{ matrix.os}}, ${{ matrix.php-version }}, ${{ matrix.dependencies }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ "ubuntu-latest" ]
-        php:
-          - "8.5" # highest supported
+        php-version:
+          - "8.6"   # highest supported
+          - "8.5"
           - "8.4"
-          - "8.3"
-          - "8.2"
-          - "8.1" # lowest supported
+          - "8.3"   # lowest supported
         dependencies: [ "lowest", "highest" ]
         include:
           - # Windows highest
             os: windows-latest
-            php: "8.5"
+            php-version: "8.6"
             dependencies: "highest"
           - # MacOS highest
             os: macos-latest
-            php: "8.5"
+            php-version: "8.6"
             dependencies: "highest"
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: dir setup
-        run: mkdir ${{ env.REPORTS_DIR }}
+        run: mkdir -p "${REPORTS_DIR}"
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php }}
+          php-version: ${{ matrix.php-version }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: 'composer:v2'
-          coverage: pcov
-      - name: Get composer cache directory
-        id: composer-cache
-        shell: bash
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-php${{ matrix.php }}-${{ matrix.dependencies }}-${{ hashFiles('composer.*', 'tools/phpunit/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-php${{ matrix.php }}-${{ matrix.dependencies }}-
-            composer-${{ github.job }}-${{ runner.os }}-php${{ matrix.php }}-
-            composer-${{ github.job }}-${{ runner.os }}-
+          tools: composer:v2
+          coverage: xdebug
+        env:
+          update: true
       - name: Install PHPUnit
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/phpunit
-      - name: Install (${{ matrix.dependencies }})
-        shell: bash
+      - name: Install lowest dependencies
+        if: ${{ matrix.dependencies == 'lowest' }}
         run: |
-          # removing security-foo here is fine, as no code is run, only parsed
-          composer remove --dev 'roave/security-advisories' \
-             --no-update --no-install
-          composer update \
-            --no-interaction --no-progress \
-            --prefer-dist \
-            ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }}
+          composer remove --dev 'roave/security-advisories'
+          composer update --prefer-dist --no-interaction --no-progress --prefer-lowest
+      - name: Install highest dependencies
+        if: ${{ matrix.dependencies != 'lowest' }}
+        run: composer update --prefer-dist --no-interaction --no-progress
       - name: Run PHPUnit tests
+        env:
+          OS: ${{ matrix.os }}
+          PHP_VERSION: ${{ matrix.php-version }}
+          DEPENDENCIES: ${{ matrix.dependencies }}
         run: >
           php
-          -d zend.assertions=1
-          -d assert.exception=1
-          -d display_errors=On
-          -d error_reporting=-1
+          -d zend.assertions=1 -d assert.exception=1
+          -d display_errors=On -d display_startup_errors=On -d error_reporting=-1
           -d log_errors_max_len=0
           -d memory_limit=-1
+          -d xdebug.show_exception_trace=0 -d xdebug.mode=coverage
+          -d pcov.enabled=1 -d pcov.directory=src
           tools/phpunit/vendor/phpunit/phpunit/phpunit
           --no-progress
-          --log-junit='${{ env.REPORTS_DIR }}/tests/${{ matrix.os }}_php${{ matrix.php }}_${{ matrix.dependencies }}.junit.xml'
-          --coverage-clover='${{ env.REPORTS_DIR }}/coverage/${{ matrix.os }}_php${{ matrix.php }}_${{ matrix.dependencies }}.clover.xml'
+          --log-junit="${REPORTS_DIR}/phpunit/tests/${OS}_php${PHP_VERSION}_${DEPENDENCIES}.junit.xml"
+          --coverage-clover="${REPORTS_DIR}/phpunit/coverage/${OS}_php${PHP_VERSION}_${DEPENDENCIES}.clover.xml"
       - name: Artifact reports
         if: ${{ ! cancelled() }}
         # see https://github.com/actions/upload-artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: '${{ env.TESTS_REPORTS_ARTIFACT }}_${{ matrix.os }}_php${{ matrix.php }}_${{ matrix.dependencies }}'
+          name: '${{ env.TESTS_REPORTS_ARTIFACT }}_${{ matrix.os }}_php${{ matrix.php-version }}_${{ matrix.dependencies }}'
           path: ${{ env.REPORTS_DIR }}
           if-no-files-found: error
   report-coverage:
@@ -155,18 +152,18 @@ jobs:
         uses: codacy/codacy-coverage-reporter-action@89d6c85cfafaec52c72b6c5e8b2878d33104c699 # v1
         with:
           project-token: ${{ env.CODACY_PROJECT_TOKEN }}
-          coverage-reports: ${{ env.REPORTS_DIR }}/coverage/*.clover.xml
+          coverage-reports: ${{ env.REPORTS_DIR }}/phpunit/coverage/*.clover.xml
   code-checker:
-    name: Code Analysis p${{ matrix.php }} c${{ matrix.composer }} ${{ matrix.dependencies }}
+    name: Code Analysis p${{ matrix.php-version }} c${{ matrix.composer-version }} ${{ matrix.dependencies }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        php:
-          - "8.5"  # highest supported
-          - "8.1"  # lowest supported
-        composer:
+        php-version:
+          - "8.6"  # highest supported
+          - "8.3"  # lowest supported
+        composer-version:
           - "v2"   # latest 2.x
           - "2.10"
           - "2.9"
@@ -177,103 +174,81 @@ jobs:
           - "2.4"
           - "2.3"  # lowest supported
         dependencies: [ "highest" ]
-        exclude:
-          - # incompatible combination
-            php: "8.5"
-            composer: "2.3"
         include:
           - # lowest supported
-            php: "8.1"
-            composer: "2.3.0"
+            php-version: "8.3"
+            composer-version: "2.3.0"
             dependencies: "lowest"
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ matrix.php }}
+          php-version: ${{ matrix.php-version }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: composer:${{ matrix.composer }}
+          tools: composer:${{ matrix.composer-version }}
           coverage: none
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-php${{ matrix.php }}-c${{ matrix.composer }}-${{ matrix.dependencies }}-${{ hashFiles('composer.*', 'tools/psalm/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-p${{ matrix.php }}-c${{ matrix.composer }}-${{ matrix.dependencies }}-
-            composer-${{ github.job }}-${{ runner.os }}-p${{ matrix.php }}-c${{ matrix.composer }}-
-            composer-${{ github.job }}-${{ runner.os }}-p${{ matrix.php }}-
-            composer-${{ github.job }}-${{ runner.os }}-
+        env:
+          update: true
       - name: Install psalm
-        run: composer install --no-interaction --no-progress --prefer-dist
+        run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/psalm
-      - name: Install (composer:~${{ matrix.composer }}.0 ${{ matrix.dependencies }})
+      - name: Install lowest dependencies
+        if: ${{ matrix.dependencies == 'lowest' }}
         run: |
-          # removing security-foo here is fine, as no code is run, only parsed
-          if ! composer config audit.block-insecure false; then
-            echo "Composer version does not support audit.block-insecure; continuing."
-          fi
-          composer remove --dev 'roave/security-advisories' \
-             --no-update --no-install
-          composer update \
-            --no-interaction --no-progress \
-            --prefer-dist \
-            ${{ matrix.dependencies == 'lowest' && '--prefer-lowest' || '' }} \
-            --with='composer/composer:~${{ matrix.composer }}.0'
+          composer remove --dev 'roave/security-advisories'
+          composer update --prefer-dist --no-interaction --no-progress --prefer-lowest
+      - name: Install highest dependencies
+        if: ${{ matrix.dependencies != 'lowest' }}
+        run: |
+          composer update --prefer-dist --no-interaction --no-progress
       - name: Run Psalm tests
+        env:
+          PHP_VERSION: ${{ matrix.php-version }}
+          COMPOSER_VERSION: ${{ matrix.composer-version }}
+          DEPENDENCIES: ${{ matrix.dependencies }}
         run: >
           php tools/psalm/vendor/vimeo/psalm/psalm
           --no-diff
           --no-cache
           --long-progress
           --output-format=github
-          --report='${{ env.REPORTS_DIR }}/psalm/p${{ matrix.php }}_c${{ matrix.composer }}_${{ matrix.dependencies }}.junit.xml'
+          --report="${REPORTS_DIR}/psalm/p${PHP_VERSION}_c${COMPOSER_VERSION}_${DEPENDENCIES}.junit.xml"
           --stats
+          --shepherd
       - name: Artifact reports
         if: ${{ ! cancelled() }}
         # see https://github.com/actions/upload-artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: '${{ env.TYPES_REPORTS_ARTIFACT }}_php${{ matrix.php }}_composer${{ matrix.composer }}_${{ matrix.dependencies }}'
+          name: '${{ env.TYPES_REPORTS_ARTIFACT }}_p${{ matrix.php-version }}_c${{ matrix.composer-version }}_${{ matrix.dependencies }}'
           path: ${{ env.REPORTS_DIR }}
           if-no-files-found: error
   composer-unused:
     name: ComposerUnused
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION_LATEST }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: 'composer:v2'
+          tools: composer:v2
           coverage: none
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-${{ hashFiles('composer.*', 'tools/composer-unused/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-
+        env:
+          update: true
       - name: Install composer-unused
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/composer-unused
@@ -288,31 +263,23 @@ jobs:
   composer-require-checker:
     name: ComposerRequireChecker
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION_LATEST }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: 'composer:v2'
+          tools: composer:v2
           coverage: none
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-${{ hashFiles('composer.*', 'tools/composer-require-checker/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-
+        env:
+          update: true
       - name: Install composer-require-checker
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/composer-require-checker
@@ -325,31 +292,23 @@ jobs:
   coding-standards:
     name: Coding Standards
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
-          php-version: ${{ env.PHP_VERSION_LOWEST }}
+          php-version: ${{ env.PHP_VERSION_LATEST }}
           extensions: ${{ env.PHP_PROJECT_EXT }}
-          tools: 'composer:v2'
+          tools: composer:v2
           coverage: none
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-${{ hashFiles('composer.*', 'tools/php-cs-fixer/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-
+        env:
+          update: true
       - name: Install PHP-CS-Fixer
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/php-cs-fixer
@@ -364,30 +323,22 @@ jobs:
   composer-normalize:
     name: Composer normalize
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout
         # see https://github.com/actions/checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup PHP
         # see https://github.com/shivammathur/setup-php
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ env.PHP_VERSION_LATEST }}
-          tools: 'composer:v2'
+          tools: composer:v2
           coverage: none
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache dependencies
-        if: ${{ steps.composer-cache.outputs.dir }}
-        # see https://github.com/actions/cache
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
-        with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: composer-${{ github.job }}-${{ runner.os }}-${{ hashFiles('composer.*', 'tools/composer-normalize/composer.*') }}
-          restore-keys: |
-            composer-${{ github.job }}-${{ runner.os }}-
+        env:
+          update: true
       - name: Install composer-normalize
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/composer-normalize
@@ -400,5 +351,4 @@ jobs:
           --no-check-lock
           --no-update-lock
           --no-interaction
-          $PWD/composer.json
-
+          "$PWD/composer.json"

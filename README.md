@@ -24,7 +24,7 @@ and might have properties following [`cdx:composer` Namespace Taxonomy](https://
 
 ## Requirements
 
-* PHP `^8.1`
+* PHP `^8.3`
 * Composer `^2.3`
 
 However, there are older versions of this plugin available, which
