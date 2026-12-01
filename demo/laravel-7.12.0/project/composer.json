@@ -9,7 +9,7 @@
         }
     ],
     "require": {
-        "laravel/laravel": "7.12.0"
+        "laravel/laravel": "7.30.1"
     },
     "minimum-stability": "stable",
     "prefer-stable": true,
