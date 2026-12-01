@@ -22,5 +22,9 @@
       "labels": ["dependencies", "tools"],
       "additionalBranchPrefix": "{{{parentDir}}}-"
     },
+    {
+      "matchFileNames": ["demo/*/project/**"],
+      "enabled": false
+    },
   ]
 }
