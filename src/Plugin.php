@@ -34,7 +34,7 @@ use Override;
 /**
  * @author jkowalleck
  *
- * @psalm-api
+ * @api
  */
 class Plugin implements PluginInterface, Capable, CommandProvider
 {
