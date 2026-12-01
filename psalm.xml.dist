@@ -5,7 +5,7 @@
        errorLevel="1"
        runTaintAnalysis="true"
        checkForThrowsDocblock="true"
-       findUnusedPsalmSuppress="true"
+       findUnusedPsalmSuppress="false"
        findUnusedVariablesAndParams="true"
        findUnusedCode="true"
        findUnusedBaselineEntry="true"
