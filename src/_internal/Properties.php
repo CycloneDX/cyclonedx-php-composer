@@ -34,12 +34,12 @@ namespace CycloneDX\Composer\_internal;
  */
 abstract class Properties
 {
-    public const Name_PackageType = 'cdx:composer:package:type';
-    public const Name_DevRequirement = 'cdx:composer:package:isDevRequirement';
+    public const string Name_PackageType = 'cdx:composer:package:type';
+    public const string Name_DevRequirement = 'cdx:composer:package:isDevRequirement';
 
-    public const Name_SourceReference = 'cdx:composer:package:sourceReference';
-    public const Name_DistReference = 'cdx:composer:package:distReference';
+    public const string Name_SourceReference = 'cdx:composer:package:sourceReference';
+    public const string Name_DistReference = 'cdx:composer:package:distReference';
 
-    public const Value_True = 'true';
-    public const Value_False = 'false';
+    public const string Value_True = 'true';
+    public const string Value_False = 'false';
 }
