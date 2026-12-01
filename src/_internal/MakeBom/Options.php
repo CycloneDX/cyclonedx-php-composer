@@ -106,6 +106,7 @@ class Options
 
     /**
      * @psalm-suppress MissingThrowsDocblock
+     * @psalm-suppress TooManyArguments as there is an optional 6th param of {@see Command::addOption()}
      */
     public function getDefinition(): InputDefinition
     {
