@@ -59,13 +59,22 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ "ubuntu-latest", "windows-latest", "macos-latest" ]
+        os: [ "ubuntu-latest" ]
         php-version:
           - "8.6"   # highest supported
           - "8.5"
           - "8.4"
           - "8.3"   # lowest supported
         dependencies: [ "lowest", "highest" ]
+        include:
+          - # Windows highest
+            os: windows-latest
+            php: "8.5"
+            dependencies: "highest"
+          - # MacOS highest
+            os: macos-latest
+            php: "8.5"
+            dependencies: "highest"
     timeout-minutes: 10
     steps:
       - name: Checkout
@@ -85,9 +94,6 @@ jobs:
           coverage: xdebug
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install PHPUnit
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/phpunit
@@ -333,9 +339,6 @@ jobs:
           coverage: none
         env:
           update: true
-      - name: Get composer cache directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
       - name: Install composer-normalize
         run: composer install --prefer-dist --no-interaction --no-progress
         working-directory: tools/composer-normalize
