@@ -6,14 +6,15 @@ All notable changes to this project will be documented in this file.
 
 <!-- add unreleased items here -->
 * BREAKING Changes
-  * Removed support for PHP<8.3 ([#] via [#])
+  * Removed support for PHP<8.3 ([#682] via [#684])
 * Added
-  * Officially support PHP 8.5 ([#] via [#])
+  * Officially support PHP 8.5 (via [#684])
 * Style
-  * Migrated to PHP 8.3 ([#] via [#])
-  * Applied latest PHP Coding Standards (via [#])
+  * Migrated to PHP 8.3 ([#682] via [#684])
+  * Applied latest PHP Coding Standards (via [#684])
 
-[#]:
+[#682]: https://github.com/CycloneDX/cyclonedx-php-composer/issues/682
+[#684]: https://github.com/CycloneDX/cyclonedx-php-composer/pull/684
 
 ## 6.2.0 - 2026-01-17
 
