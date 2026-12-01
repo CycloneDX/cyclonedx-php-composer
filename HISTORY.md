@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 ## unreleased
 
 <!-- add unreleased items here -->
+
+## 7.0.0 - 2026-12-01
+
 * BREAKING Changes
   * Removed support for PHP<8.3 ([#682] via [#684])
 * Added
