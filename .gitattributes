@@ -25,6 +25,7 @@ composer.lock   text eol=lf diff=json
 /composer-require-checker.json  export-ignore
 /phpunit.dist.xml               export-ignore
 /psalm.xml.dist                 export-ignore
+/renovate.*                     export-ignore
 
 # files that are forced to be exported in "dist" releases
 /HISTORY.*      -export-ignore
