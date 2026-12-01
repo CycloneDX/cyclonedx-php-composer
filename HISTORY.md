@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
   * Removed support for PHP<8.3 ([#] via [#])
 * Added
   * Officially support PHP 8.5 ([#] via [#])
+* Style
+  * Migrated to PHP 8.3 ([#] via [#])
+  * Applied latest PHP Coding Standards (via [#])
 
 [#]:
 
