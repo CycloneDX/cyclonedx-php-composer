@@ -40,4 +40,10 @@
         <junit outputFile="reports/phpunits.junit.xml"/>
         <testdoxText outputFile="reports/phpunits.txt"/>
     </logging>
+    <php>
+        <!--
+        no ini values are set here, they are set via `php -d`,
+        as they might become readonly on runtime.
+        -->
+    </php>
 </phpunit>
