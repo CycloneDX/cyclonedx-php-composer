@@ -107,7 +107,7 @@ class Command extends BaseCommand
 
             return self::FAILURE;
         } catch (Throwable $error) {
-            $io->writeErrorRaw($error::class.' - '.(string)$error, true, IOInterface::DEBUG);
+            $io->writeErrorRaw($error::class.' - '.(string) $error, true, IOInterface::DEBUG);
             $io->writeError(\sprintf('<error>Unexpected Error: %s</error>', OutputFormatter::escape($error->getMessage())));
 
             return self::FAILURE;

@@ -234,7 +234,7 @@ class Options
      *
      * @psalm-allow-private-mutation
      *
-     * @psalm-var null|non-empty-string
+     * @psalm-var non-empty-string|null
      */
     public ?string $composerFile = null;
 
@@ -243,7 +243,7 @@ class Options
      *
      * @psalm-allow-private-mutation
      *
-     * @psalm-var null|non-empty-string
+     * @psalm-var non-empty-string|null
      */
     public ?string $mainComponentVersion = null;
 
