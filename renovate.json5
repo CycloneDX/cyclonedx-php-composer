@@ -23,7 +23,7 @@
       "additionalBranchPrefix": "{{{parentDir}}}-"
     },
     {
-      "matchFileNames": ["demo/*/project/composer.*"],
+      "matchFileNames": ["demo/*/project/**"],
       "enabled": false
     },
   ]
