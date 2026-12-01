@@ -3,8 +3,9 @@
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="https://getpsalm.org/schema/config tools/psalm/vendor/vimeo/psalm/config.xsd"
        errorLevel="1"
+       runTaintAnalysis="true"
        checkForThrowsDocblock="true"
-       findUnusedPsalmSuppress="false"
+       findUnusedPsalmSuppress="true"
        findUnusedVariablesAndParams="true"
        findUnusedCode="true"
        findUnusedBaselineEntry="true"
@@ -16,7 +17,6 @@
         <directory name="src"/>
     </projectFiles>
     <issueHandlers>
-        <ClassMustBeFinal errorLevel="suppress"/><!-- all is internal anyway... -->
-        <ImplicitToStringCast errorLevel="info"/>
+        <ClassMustBeFinal errorLevel="suppress"/>
     </issueHandlers>
 </psalm>

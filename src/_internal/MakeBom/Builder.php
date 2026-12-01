@@ -48,7 +48,7 @@ use ValueError;
  */
 class Builder
 {
-    private const ComposerPackageType_Plugin = [
+    private const array ComposerPackageType_Plugin = [
         'composer-plugin',
         'composer-installer',
     ];
@@ -79,8 +79,8 @@ class Builder
         /**
          * @var PackageInterface[] $packages
          *
-         * @psalm-suppress MixedArgument
-         * @psalm-suppress UnnecessaryVarAnnotation
+         * @psalm-suppress TypeDoesNotContainType
+         * @psalm-suppress RedundantCondition
          */
         $packages = method_exists($packagesRepo, 'getCanonicalPackages')
             ? $packagesRepo->getCanonicalPackages()

@@ -107,7 +107,7 @@ class Command extends BaseCommand
 
             return self::FAILURE;
         } catch (Throwable $error) {
-            $io->writeErrorRaw($error::class.' - '.$error, true, IOInterface::DEBUG);
+            $io->writeErrorRaw($error::class.' - '.(string)$error, true, IOInterface::DEBUG);
             $io->writeError(\sprintf('<error>Unexpected Error: %s</error>', OutputFormatter::escape($error->getMessage())));
 
             return self::FAILURE;
@@ -209,8 +209,6 @@ class Command extends BaseCommand
         $io->writeError('<info>validate BOM...</info>', verbosity: IOInterface::VERBOSE);
         /**
          * @var Validator $validator
-         *
-         * @psalm-suppress MixedArgumentTypeCoercion -- psalm has issues wth template TSpec for $spec
          **/
         $validator = match ($this->options->outputFormat) {
             SpecFormat::JSON => new Validators\JsonStrictValidator($this->options->specVersion),
