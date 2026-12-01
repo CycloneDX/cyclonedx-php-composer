@@ -69,11 +69,11 @@ jobs:
         include:
           - # Windows highest
             os: windows-latest
-            php: "8.5"
+            php-version: "8.5"
             dependencies: "highest"
           - # MacOS highest
             os: macos-latest
-            php: "8.5"
+            php-version: "8.5"
             dependencies: "highest"
     timeout-minutes: 10
     steps:
