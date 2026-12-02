@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 <!-- add unreleased items here -->
 
+* Added
+  * Reproducible SBOMs are marked with the metadata property `cdx:reproducible` ([#396] via [#697])
+
+[#396]: https://github.com/CycloneDX/cyclonedx-php-composer/issues/396
+[#697]: https://github.com/CycloneDX/cyclonedx-php-composer/pull/697
+
 ## 7.0.0 - 2026-12-01
 
 * BREAKING Changes
