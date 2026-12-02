@@ -19,6 +19,9 @@
         <property name="cdx:composer:package:type"><![CDATA[project]]></property>
       </properties>
     </component>
+    <properties>
+      <property name="cdx:reproducible"><![CDATA[true]]></property>
+    </properties>
   </metadata>
   <components>
     <component type="library" bom-ref="asm89/stack-cors-1.3.0.0">

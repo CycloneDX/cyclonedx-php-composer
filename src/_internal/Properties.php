@@ -34,6 +34,8 @@ namespace CycloneDX\Composer\_internal;
  */
 abstract class Properties
 {
+    public const string Name_Reproducible = 'cdx:reproducible';
+
     public const string Name_PackageType = 'cdx:composer:package:type';
     public const string Name_DevRequirement = 'cdx:composer:package:isDevRequirement';
 

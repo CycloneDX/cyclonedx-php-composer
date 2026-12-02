@@ -73,6 +73,19 @@ final class CommandMakeSbomTest extends CommandTestCase
                     <tools>
                 XML,
         ];
+        yield 'reproducible marks metadata property' => [
+            ['--output-reproducible' => true, '--output-format' => 'json', '--spec-version' => '1.6'],
+            <<<'JSON'
+                        "properties": [
+                            {
+                                "name": "cdx:reproducible",
+                                "value": "true"
+                            }
+                        ]
+                    },
+                    "components": [
+                JSON,
+        ];
         yield 'no validate JSON' => [
             ['--output-format' => 'json', '--validate' => false],
             '{',

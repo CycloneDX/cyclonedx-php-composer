@@ -26,8 +26,10 @@ namespace CycloneDX\Composer\_internal\MakeBom;
 use Composer\Command\BaseCommand;
 use Composer\Factory as ComposerFactory;
 use Composer\IO\IOInterface;
+use CycloneDX\Composer\_internal\Properties;
 use CycloneDX\Contrib\Bom\Utils\BomUtils;
 use CycloneDX\Contrib\License\Factories\LicenseFactory;
+use CycloneDX\Core\Models\Property;
 use CycloneDX\Core\Serialization;
 use CycloneDX\Core\Spec\Format as SpecFormat;
 use CycloneDX\Core\Spec\SpecFactory;
@@ -161,7 +163,10 @@ class Command extends BaseCommand
         $bom = $builder->createSbomFromComposer($subjectComposer);
         unset($subjectComposer);
 
-        if (!$this->options->outputReproducible) {
+        if ($this->options->outputReproducible) {
+            $bom->getMetadata()->getProperties()->addItems(
+                new Property(Properties::Name_Reproducible, Properties::Value_True));
+        } else {
             try {
                 $bom->setSerialNumber(BomUtils::randomSerialNumber());
             } catch (Exception) {

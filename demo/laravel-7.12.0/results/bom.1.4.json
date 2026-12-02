@@ -26,7 +26,13 @@
                     "value": "project"
                 }
             ]
-        }
+        },
+        "properties": [
+            {
+                "name": "cdx:reproducible",
+                "value": "true"
+            }
+        ]
     },
     "components": [
         {
