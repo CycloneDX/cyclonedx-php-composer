@@ -166,7 +166,8 @@ class Command extends BaseCommand
         if ($this->options->outputReproducible) {
             $bom->getMetadata()->getProperties()->addItems(
                 new Property(Properties::Name_Reproducible, Properties::Value_True));
-        } else {
+        }
+        if (!$this->options->outputReproducible) {
             try {
                 $bom->setSerialNumber(BomUtils::randomSerialNumber());
             } catch (Exception) {
