@@ -6,7 +6,7 @@
         "php": "^8.5"
     },
     "require-dev": {
-        "maglnet/composer-require-checker": "4.24.0",
+        "maglnet/composer-require-checker": "4.25.0",
         "roave/security-advisories": "dev-latest"
     },
     "prefer-stable": true,
