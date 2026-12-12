@@ -7,7 +7,7 @@
     },
     "require-dev": {
         "roave/security-advisories": "dev-latest",
-        "vimeo/psalm": "7.19.0"
+        "vimeo/psalm": "7.28.0"
     },
     "prefer-stable": true,
     "config": {
