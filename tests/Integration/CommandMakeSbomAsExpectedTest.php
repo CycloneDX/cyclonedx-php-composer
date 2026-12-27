@@ -85,7 +85,7 @@ final class CommandMakeSbomAsExpectedTest extends CommandTestCase
 
     public static function dp(): Generator
     {
-        foreach (['devReq', 'laravel-7.12.0', 'local'] as $purpose) {
+        foreach (['devReq', 'laravel-7.12.0', 'local', 'sharedReq'] as $purpose) {
             foreach (['json', 'xml'] as $outputFormat) {
                 $specVs = SpecVersion::cases();
                 if ('json' === $outputFormat) {

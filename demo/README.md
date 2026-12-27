@@ -14,6 +14,9 @@ There are multiple demo projects:
 * [`local`](local/README.md)
   which composer-requires a private/local package `cyclonedx/cyclonedx-php-composer-local-demo-dependency` and other locals.  
   The output is _reproducible_, due to the shipped composer-locked versions.
+* [`sharedReq`](sharedReq/README.md)
+  which composer-dev-requires a package that a composer-required package requires, too.  
+  The output is _reproducible_, due to the shipped composer-locked versions.
 * [`symfony`](symfony/README.md)
   which composer-requires `symfony/symfony:@stable` in a fluid unlocked version.  
   The demo is intended to run on every environment.  

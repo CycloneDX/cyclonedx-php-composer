@@ -1,0 +1,12 @@
+{
+    "name": "cyclonedx-demo/cyclonedx-php-composer-sharedreq",
+    "description": "demo of cyclonedx/cyclonedx-php-composer with a dev requirement that a non-dev dependency requires, too",
+    "type": "project",
+    "version": "dev-master",
+    "require": {
+        "psr/http-factory": "^1.1"
+    },
+    "require-dev": {
+        "psr/http-message": "^2.0"
+    }
+}
