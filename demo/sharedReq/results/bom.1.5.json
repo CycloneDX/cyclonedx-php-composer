@@ -1,0 +1,155 @@
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.5",
+    "version": 1,
+    "metadata": {
+        "tools": [
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-php-composer",
+                "version": "in-dev"
+            }
+        ],
+        "component": {
+            "bom-ref": "cyclonedx-demo/cyclonedx-php-composer-sharedreq-dev-master",
+            "type": "application",
+            "name": "cyclonedx-php-composer-sharedreq",
+            "version": "dev-master",
+            "group": "cyclonedx-demo",
+            "description": "demo of cyclonedx/cyclonedx-php-composer with a dev requirement that a non-dev dependency requires, too",
+            "purl": "pkg:composer/cyclonedx-demo/cyclonedx-php-composer-sharedreq@dev-master",
+            "properties": [
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "project"
+                }
+            ]
+        }
+    },
+    "components": [
+        {
+            "bom-ref": "psr/http-factory-1.1.0.0",
+            "type": "library",
+            "name": "http-factory",
+            "version": "1.1.0",
+            "group": "psr",
+            "description": "PSR-17: Common interfaces for PSR-7 HTTP message factories",
+            "author": "PHP-FIG",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/psr/http-factory@1.1.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/php-fig/http-factory/zipball/2b4765fddfe3b508ac62f829e852b1501d3f6e8a",
+                    "comment": "dist reference: 2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-factory.git",
+                    "comment": "source reference: 2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-factory",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "library"
+                }
+            ]
+        },
+        {
+            "bom-ref": "psr/http-message-2.0.0.0",
+            "type": "library",
+            "name": "http-message",
+            "version": "2.0",
+            "group": "psr",
+            "description": "Common interface for HTTP messages",
+            "author": "PHP-FIG",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/psr/http-message@2.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/php-fig/http-message/zipball/402d35bcb92c70c026d1a6a9883f06b2ead23d71",
+                    "comment": "dist reference: 402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-message.git",
+                    "comment": "source reference: 402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "type": "website",
+                    "url": "https://github.com/php-fig/http-message",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-message/tree/2.0",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "library"
+                },
+                {
+                    "name": "cdx:composer:package:isDevRequirement",
+                    "value": "true"
+                }
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "psr/http-factory-1.1.0.0",
+            "dependsOn": [
+                "psr/http-message-2.0.0.0"
+            ]
+        },
+        {
+            "ref": "psr/http-message-2.0.0.0"
+        },
+        {
+            "ref": "cyclonedx-demo/cyclonedx-php-composer-sharedreq-dev-master",
+            "dependsOn": [
+                "psr/http-factory-1.1.0.0",
+                "psr/http-message-2.0.0.0"
+            ]
+        }
+    ]
+}
