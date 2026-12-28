@@ -1,0 +1,71 @@
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.2b.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.2",
+    "version": 1,
+    "metadata": {
+        "tools": [
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-php-composer",
+                "version": "in-dev"
+            }
+        ],
+        "component": {
+            "bom-ref": "cyclonedx-demo/cyclonedx-php-composer-sharedreq-dev-master",
+            "type": "application",
+            "name": "cyclonedx-php-composer-sharedreq",
+            "version": "dev-master",
+            "group": "cyclonedx-demo",
+            "description": "demo of cyclonedx/cyclonedx-php-composer with a dev requirement that a non-dev dependency requires, too",
+            "purl": "pkg:composer/cyclonedx-demo/cyclonedx-php-composer-sharedreq@dev-master"
+        }
+    },
+    "components": [
+        {
+            "bom-ref": "psr/http-factory-1.1.0.0",
+            "type": "library",
+            "name": "http-factory",
+            "version": "1.1.0",
+            "group": "psr",
+            "description": "PSR-17: Common interfaces for PSR-7 HTTP message factories",
+            "author": "PHP-FIG",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/psr/http-factory@1.1.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/php-fig/http-factory/zipball/2b4765fddfe3b508ac62f829e852b1501d3f6e8a",
+                    "comment": "dist reference: 2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-factory.git",
+                    "comment": "source reference: 2b4765fddfe3b508ac62f829e852b1501d3f6e8a"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-factory",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ]
+        }
+    ],
+    "dependencies": [
+        {
+            "ref": "psr/http-factory-1.1.0.0"
+        },
+        {
+            "ref": "cyclonedx-demo/cyclonedx-php-composer-sharedreq-dev-master",
+            "dependsOn": [
+                "psr/http-factory-1.1.0.0"
+            ]
+        }
+    ]
+}

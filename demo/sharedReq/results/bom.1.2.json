@@ -55,16 +55,62 @@
                     "comment": "as detected from Composer manifest 'support.source'"
                 }
             ]
+        },
+        {
+            "bom-ref": "psr/http-message-2.0.0.0",
+            "type": "library",
+            "name": "http-message",
+            "version": "2.0",
+            "group": "psr",
+            "description": "Common interface for HTTP messages",
+            "author": "PHP-FIG",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/psr/http-message@2.0",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/php-fig/http-message/zipball/402d35bcb92c70c026d1a6a9883f06b2ead23d71",
+                    "comment": "dist reference: 402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-message.git",
+                    "comment": "source reference: 402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+                },
+                {
+                    "type": "website",
+                    "url": "https://github.com/php-fig/http-message",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/php-fig/http-message/tree/2.0",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ]
         }
     ],
     "dependencies": [
         {
-            "ref": "psr/http-factory-1.1.0.0"
+            "ref": "psr/http-factory-1.1.0.0",
+            "dependsOn": [
+                "psr/http-message-2.0.0.0"
+            ]
+        },
+        {
+            "ref": "psr/http-message-2.0.0.0"
         },
         {
             "ref": "cyclonedx-demo/cyclonedx-php-composer-sharedreq-dev-master",
             "dependsOn": [
-                "psr/http-factory-1.1.0.0"
+                "psr/http-factory-1.1.0.0",
+                "psr/http-message-2.0.0.0"
             ]
         }
     ]
