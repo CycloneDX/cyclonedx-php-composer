@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 <!-- add unreleased items here -->
 
+* Dependencies
+  * Support dependency `package-url/packageurl-php:^3.0` (via [#])
+
+
 ## 7.0.0 - 2026-12-01
 
 * BREAKING Changes
