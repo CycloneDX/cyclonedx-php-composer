@@ -6,9 +6,12 @@ All notable changes to this project will be documented in this file.
 
 <!-- add unreleased items here -->
 
-* Dependencies
-  * Support dependency `package-url/packageurl-php:^3.0` (via [#])
+## 7.1.0 - 2026-12-01
 
+* Dependencies
+  * Support dependency `package-url/packageurl-php:^3.0` (via [#703])
+
+[#703]: https://github.com/CycloneDX/cyclonedx-php-composer/pull/703
 
 ## 7.0.0 - 2026-12-01
 
