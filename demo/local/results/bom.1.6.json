@@ -173,6 +173,64 @@
                     "value": "library"
                 }
             ]
+        },
+        {
+            "bom-ref": "roave/security-advisories-dev-latest",
+            "type": "library",
+            "name": "security-advisories",
+            "version": "dev-latest",
+            "group": "roave",
+            "description": "Prevents installation of composer packages with known security vulnerabilities: no API, simply require it",
+            "author": "Marco Pivetta, Ilya Tribusean",
+            "licenses": [
+                {
+                    "license": {
+                        "id": "MIT",
+                        "acknowledgement": "declared"
+                    }
+                }
+            ],
+            "purl": "pkg:composer/roave/security-advisories@dev-latest",
+            "externalReferences": [
+                {
+                    "type": "distribution",
+                    "url": "https://api.github.com/repos/Roave/SecurityAdvisories/zipball/c9920ef42818bc65373cec1acc26bdee7a487e72",
+                    "comment": "dist reference: c9920ef42818bc65373cec1acc26bdee7a487e72"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Roave/SecurityAdvisories.git",
+                    "comment": "source reference: c9920ef42818bc65373cec1acc26bdee7a487e72"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/Roave/SecurityAdvisories/issues",
+                    "comment": "as detected from Composer manifest 'support.issues'"
+                },
+                {
+                    "type": "vcs",
+                    "url": "https://github.com/Roave/SecurityAdvisories/tree/latest",
+                    "comment": "as detected from Composer manifest 'support.source'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:distReference",
+                    "value": "c9920ef42818bc65373cec1acc26bdee7a487e72"
+                },
+                {
+                    "name": "cdx:composer:package:sourceReference",
+                    "value": "c9920ef42818bc65373cec1acc26bdee7a487e72"
+                },
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "metapackage"
+                },
+                {
+                    "name": "cdx:composer:package:isDevRequirement",
+                    "value": "true"
+                }
+            ]
         }
     ],
     "dependencies": [
@@ -189,10 +247,14 @@
             "ref": "cyclonedx-demo/local-dependency-with-minimal-setup-dev-feat/license-acknowledgement"
         },
         {
+            "ref": "roave/security-advisories-dev-latest"
+        },
+        {
             "ref": "cyclonedx-demo/cyclonedx-php-composer-local-dev-master",
             "dependsOn": [
                 "cyclonedx-demo/local-demo-dependency-1.33.7.0",
-                "cyclonedx-demo/local-demo-issue-158-dev-issue-158"
+                "cyclonedx-demo/local-demo-issue-158-dev-issue-158",
+                "roave/security-advisories-dev-latest"
             ]
         }
     ]
