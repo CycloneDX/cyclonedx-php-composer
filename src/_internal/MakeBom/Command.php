@@ -138,8 +138,8 @@ class Command extends BaseCommand
         $io->writeError('<info>generate BOM...</info>', verbosity: IOInterface::VERBOSE);
 
         $builder = new Builder(
-            \in_array('dev', $this->options->omit),
-            \in_array('plugin', $this->options->omit),
+            \in_array('dev', $this->options->omit, true),
+            \in_array('plugin', $this->options->omit, true),
             $this->options->mainComponentVersion,
             new LicenseFactory(
                 new \CycloneDX\Core\Spdx\LicenseIdentifiers(),

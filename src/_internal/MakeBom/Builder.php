@@ -88,7 +88,7 @@ class Builder
         /** @psalm-var array<string, Models\Component> $components */
         $components = [];
         foreach ($packages as $package) {
-            if ($this->omitPlugin && \in_array($package->getType(), self::ComposerPackageType_Plugin)) {
+            if ($this->omitPlugin && \in_array($package->getType(), self::ComposerPackageType_Plugin, true)) {
                 continue;
             }
             $components[$package->getName()] = $this->createComponentFromPackage($package);
