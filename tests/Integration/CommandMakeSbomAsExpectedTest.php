@@ -85,7 +85,11 @@ final class CommandMakeSbomAsExpectedTest extends CommandTestCase
 
     public static function dp(): Generator
     {
-        foreach (['devReq', 'laravel-7.12.0', 'local'] as $purpose) {
+        $purposes = ['devReq', 'laravel-7.12.0', 'local'];
+        // demos with additional results, where dev is omitted
+        $omitDevs = ['devReq'];
+
+        foreach ($purposes as $purpose) {
             foreach (['json', 'xml'] as $outputFormat) {
                 $specVs = SpecVersion::cases();
                 if ('json' === $outputFormat) {
@@ -95,13 +99,23 @@ final class CommandMakeSbomAsExpectedTest extends CommandTestCase
                 foreach ($specVs as $specV) {
                     $composeFile = self::DEMO_ROOT."/$purpose/project/composer.json";
                     $snapshotFile = self::DEMO_ROOT."/$purpose/results/bom.{$specV->value}.$outputFormat";
+                    $snapshotFileOmitDev = self::DEMO_ROOT."/$purpose/results/bom_omit-dev.{$specV->value}.$outputFormat";
                     yield "demo: $purpose $outputFormat {$specV->value}" => [
                         $outputFormat,
                         $specV,
                         $composeFile,
-                        'devReq' === $purpose ? [] : ['dev'],
+                        [],
                         $snapshotFile,
                     ];
+                    if (\in_array($purpose, $omitDevs, true)) {
+                        yield "demo: $purpose omit-dev $outputFormat {$specV->value}" => [
+                            $outputFormat,
+                            $specV,
+                            $composeFile,
+                            ['dev'],
+                            $snapshotFileOmitDev,
+                        ];
+                    }
                 }
             }
         }

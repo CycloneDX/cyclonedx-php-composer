@@ -1,0 +1,69 @@
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.7.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.7",
+    "version": 1,
+    "metadata": {
+        "tools": [
+            {
+                "vendor": "cyclonedx",
+                "name": "cyclonedx-php-composer",
+                "version": "in-dev"
+            }
+        ],
+        "component": {
+            "bom-ref": "cyclonedx-demo/cyclonedx-php-composer-devreq-dev-master",
+            "type": "application",
+            "name": "cyclonedx-php-composer-devreq",
+            "version": "dev-master",
+            "group": "cyclonedx-demo",
+            "description": "demo of cyclonedx/cyclonedx-php-composer with a dev dependency",
+            "author": "Jan Kowalleck",
+            "purl": "pkg:composer/cyclonedx-demo/cyclonedx-php-composer-devreq@dev-master",
+            "externalReferences": [
+                {
+                    "type": "website",
+                    "url": "https://cyclonedx.org/",
+                    "comment": "as detected from Composer manifest 'homepage'"
+                },
+                {
+                    "type": "other",
+                    "url": "support@cyclonedx.org",
+                    "comment": "as detected from Composer manifest 'support.email'"
+                },
+                {
+                    "type": "issue-tracker",
+                    "url": "https://github.com/CycloneDX/cyclonedx-php-composer/issues",
+                    "comment": "as detected from Composer manifest 'support.issues'"
+                },
+                {
+                    "type": "other",
+                    "url": "https://groups.io/g/CycloneDX",
+                    "comment": "as detected from Composer manifest 'support.forum'"
+                },
+                {
+                    "type": "chat",
+                    "url": "https://cyclonedx.org/slack/invite",
+                    "comment": "as detected from Composer manifest 'support.chat'"
+                },
+                {
+                    "type": "documentation",
+                    "url": "https://github.com/CycloneDX/cyclonedx-php-composer/blob/master/demo/devReq/README.md",
+                    "comment": "as detected from Composer manifest 'support.docs'"
+                }
+            ],
+            "properties": [
+                {
+                    "name": "cdx:composer:package:type",
+                    "value": "project"
+                }
+            ]
+        }
+    },
+    "components": [],
+    "dependencies": [
+        {
+            "ref": "cyclonedx-demo/cyclonedx-php-composer-devreq-dev-master"
+        }
+    ]
+}

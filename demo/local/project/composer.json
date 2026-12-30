@@ -21,9 +21,6 @@
         "cyclonedx-demo/local-demo-dependency": "@dev",
         "cyclonedx-demo/local-demo-issue-158": "dev-issue-158"
     },
-    "require-dev": {
-        "roave/security-advisories": "dev-latest"
-    },
     "repositories": [
         {
             "type": "path",
